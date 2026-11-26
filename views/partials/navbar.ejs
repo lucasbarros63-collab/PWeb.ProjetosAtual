@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand bg-dark border-bottom border-x sticky-top px-3">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <!-- Nome da minha aplicação: Poetise, pq -->
+        <a class="navbar-brand fw-bold text-light fs-4" href="/">✒️ Poetise</a>
+
+        <!-- Parte de Pesquisa tipo, como a parte de pesquisa vai aparecer -->
+        <form class="d-flex w-50" action="/pesquisar" method="GET">
+            <div class="input-group">
+                <input class="form-control bg-black border-secondary text-light" type="search" name="q" placeholder="Buscar poemas ou autores...">
+                <button class="btn btn-outline-secondary" type="submit">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- Navbar em si -->
+<div>
+    <% if (usuarioLogado) { %>
+        <div class="dropdown">
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle fs-3 text-primary me-2"></i>
+                <span class="fw-bold"><%= usuarioLogado.nome %></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end shadow">
+                <li><a class="dropdown-item text-danger" href="/logout">Sair</a></li>
+            </ul>
+        </div>
+    <% } else { %>
+        <!-- Quando clicar em 'Entrar' e 'Cadastrar na Navbar vai ser direcionado pra tela de login' -->
+        <a href="/login" class="btn btn-outline-light rounded-pill me-2">Entrar</a>
+        <a href="/cadastro" class="btn btn-primary rounded-pill fw-bold">Cadastrar</a>
+    <% } %>
+</div>
+    </div>
+</nav>
